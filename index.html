@@ -448,6 +448,9 @@ footer{padding:70px 0 30px;border-top:1px solid rgba(255,255,255,.06)}
   .coll.is-pinned .cp-price{flex:0 0 100%;margin:0 0 4px;font-size:1.4rem}
   .coll.is-pinned .cp .btn{height:40px;padding:0 18px;font-size:.65rem}
   .coll.is-pinned .coll-prog{right:var(--pad);bottom:18px;left:var(--pad)}
+  .coll.is-pinned .cp-vis img{transform:none;filter:drop-shadow(0 20px 20px rgba(0,0,0,.7))}
+  .coll.is-pinned .cp-txt{transform:none;opacity:1}
+  .coll.is-pinned .cp-glow{opacity:1}
   .stats{grid-template-columns:1fr 1fr;margin-top:70px}
   .stat:nth-child(3){padding-left:0;border-left:none}
   .stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08);margin-top:30px}
@@ -856,12 +859,16 @@ function updColl(){
   var p=span>0?clamp(-r.top/span,0,1):0;
   collTrack.style.transform='translate3d('+(-p*collDist).toFixed(1)+'px,0,0)';
   collBar.style.transform='scaleX('+p.toFixed(4)+')';
-  if(r.top<window.innerHeight&&r.bottom>0){
+  if(window.innerWidth>=900&&r.top<window.innerHeight&&r.bottom>0){
     var vw=document.documentElement.clientWidth;
-    collPanels.forEach(function(el){
+    var panelOffsets=collPanels.map(function(el){
       var b=el.getBoundingClientRect();
       var d=clamp((b.left+b.width/2-vw/2)/vw,-1,1);
-      el.style.setProperty('--d',d.toFixed(3));el.style.setProperty('--ad',Math.abs(d).toFixed(3));
+      return {el:el,d:d};
+    });
+    panelOffsets.forEach(function(panel){
+      panel.el.style.setProperty('--d',panel.d.toFixed(3));
+      panel.el.style.setProperty('--ad',Math.abs(panel.d).toFixed(3));
     });
   }
 }
