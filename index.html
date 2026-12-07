@@ -56,11 +56,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 /* scroll progress */
 .spb{position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-l));z-index:300;transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 
-/* header: floating pill */
+/* header */
 header{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px var(--pad) 0;pointer-events:none;transition:transform .6s var(--ease)}
 header.hide{transform:translateY(-120%)}
 .hd{pointer-events:auto;max-width:calc(var(--mw) - 2 * var(--pad));margin:0 auto;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px;border-radius:999px;border:1px solid transparent;transition:background .5s,border-color .5s}
-header.scrolled .hd{background:rgba(14,14,14,.6);border-color:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%)}
 .logo{font-family:var(--serif);font-weight:500;font-size:1.25rem;letter-spacing:.14em;color:var(--fg);display:flex;align-items:center;gap:10px}
 .logo-icon{width:30px;height:30px;object-fit:contain;border-radius:50%}
 .logo small{font-family:var(--sans);font-style:normal;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500;font-size:.58rem;letter-spacing:.18em}
