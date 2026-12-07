@@ -57,8 +57,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .spb{position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-l));z-index:300;transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 
 /* header */
-header{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px var(--pad) 0;pointer-events:none;transition:transform .6s var(--ease)}
-header.hide{transform:translateY(-120%)}
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px var(--pad) 0;pointer-events:none}
 .hd{pointer-events:auto;max-width:calc(var(--mw) - 2 * var(--pad));margin:0 auto;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px;border-radius:999px;border:1px solid transparent;transition:background .5s,border-color .5s}
 .logo{font-family:var(--serif);font-weight:500;font-size:1.25rem;letter-spacing:.14em;color:var(--fg);display:flex;align-items:center;gap:10px}
 .logo-icon{width:30px;height:30px;object-fit:contain;border-radius:50%}
@@ -1065,14 +1064,10 @@ if(finePointer&&!reduced){
 }
 
 /* ---------- SCROLL ---------- */
-var spb=document.getElementById('spb'),hdr=document.getElementById('hdr'),lastY=0,ticking=false;
+var spb=document.getElementById('spb'),ticking=false;
 function updateScroll(){
   var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
   spb.style.transform='scaleX('+(h>0?y/h:0).toFixed(4)+')';
-  hdr.classList.toggle('scrolled',y>40);
-  var menuOpen=document.getElementById('mnav').classList.contains('open');
-  hdr.classList.toggle('hide',!menuOpen&&y>lastY&&y>window.innerHeight*.8);
-  lastY=y;
   updColl();updStmt();updAbout();
 }
 window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;updateScroll();});}},{passive:true});
